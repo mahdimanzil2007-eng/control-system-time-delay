@@ -1,0 +1,9 @@
+s = tf('s');  
+Td = 2.5;  
+K = 5; 
+tau = 10; 
+G_plant = K / (tau*s + 1); 
+G = exp(-Td*s) * G_plant;  
+step(G); 
+title('Step Response with Time Delay'); 
+grid on;
